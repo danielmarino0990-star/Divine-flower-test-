@@ -6,32 +6,39 @@
 <meta name="theme-color" content="#10151b">
 <title>Divine Flower — Prototype</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10151b;touch-action:none}canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 5px #000}
-#stats{position:absolute;top:env(safe-area-inset-top,12px);left:12px;padding:10px 12px;background:#10151bd9;border:1px solid #ffffff25;border-radius:12px;font-size:12px;min-width:145px}
-.bar{height:7px;background:#39414b;border-radius:9px;overflow:hidden;margin:4px 0 8px}.fill{height:100%;width:100%;background:#76d69a}.stamina{background:#75b9ff}
-#hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#10151bd9;padding:8px 12px;border-radius:20px;font-size:12px;white-space:nowrap}
-#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px;font-weight:200}
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:rgba(255,255,255,.16);--mint:#9bd6b1}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10151b;touch-action:none}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;color:#f5f4ed;text-shadow:0 2px 6px #0009}
+#stats{position:absolute;top:calc(env(safe-area-inset-top,0px) + 13px);left:13px;width:min(190px,48vw);padding:12px 13px 10px;background:linear-gradient(145deg,rgba(18,29,37,.94),rgba(12,18,24,.82));border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 26px #0005;backdrop-filter:blur(10px);font-size:10px;letter-spacing:.11em;font-weight:800;color:#d9e3df}
+#stats .identity{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:11px;letter-spacing:.14em;color:#fff}
+#stats .identity span{font-size:9px;color:var(--mint);letter-spacing:.12em}
+.statline{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:#c5d0cd}.statline b{font-size:11px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.bar{height:6px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:5px 0 7px;box-shadow:inset 0 1px 2px #0008}.fill{height:100%;width:100%;background:linear-gradient(90deg,#6ebd91,#b3e4bb);border-radius:20px;transition:width .12s}.stamina{background:linear-gradient(90deg,#6aa6d8,#a9d8f4)}
+#hint{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%);background:rgba(15,24,30,.76);border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.16em;color:#e7e8dc;white-space:nowrap;backdrop-filter:blur(8px)}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:300;color:#fff;opacity:.8;text-shadow:0 0 7px #000}
 #controls{position:absolute;inset:0}
-#stick{position:absolute;left:24px;bottom:calc(28px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff45;pointer-events:auto}
-#nub{position:absolute;left:34px;top:34px;width:46px;height:46px;border-radius:50%;background:#ffffff70;border:2px solid #fff}
-.actions{position:absolute;right:18px;bottom:calc(25px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;pointer-events:auto}
-button{border:1px solid #ffffff70;background:#18232ddd;color:white;border-radius:16px;padding:14px 17px;font-weight:700;font-size:13px;min-width:92px;box-shadow:0 3px 12px #0007;touch-action:none}
-button:active{background:#456078}
-#shoot{background:#8c3c39e8}#anchor{background:#355f87e8}
-#message{position:absolute;left:50%;bottom:180px;transform:translateX(-50%);background:#10151bd9;padding:8px 12px;border-radius:9px;font-size:12px;opacity:0;transition:opacity .2s;white-space:nowrap}
-#footer{position:absolute;right:12px;top:72px;font-size:10px;opacity:.65;text-align:right}
+#stick{position:absolute;left:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(15,25,32,.52));border:1px solid #ffffff55;box-shadow:inset 0 0 0 7px #ffffff08,0 8px 25px #0005;pointer-events:auto;backdrop-filter:blur(5px)}
+#stick:after{content:"MOVE";position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:8px;font-weight:800;letter-spacing:.2em;color:#ffffff80}
+#nub{position:absolute;left:37px;top:37px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#d9e8dd,#8ca99a);border:2px solid #ffffffc9;box-shadow:0 3px 12px #0008}
+.actions{position:absolute;right:17px;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:11px;pointer-events:auto}
+button{border:1px solid #ffffff55;background:linear-gradient(145deg,rgba(35,51,60,.96),rgba(15,25,33,.94));color:#fff;border-radius:15px;padding:0 17px;font-weight:850;font-size:11px;letter-spacing:.1em;min-width:116px;height:49px;box-shadow:0 7px 18px #0007,inset 0 1px #ffffff20;touch-action:none;backdrop-filter:blur(8px)}
+button:active{transform:scale(.97);filter:brightness(1.25)}
+#shoot{background:linear-gradient(145deg,#b65c4d,#71372f);border-color:#f0a08a88;min-width:126px;height:56px;font-size:12px}
+#anchor{background:linear-gradient(145deg,#477c91,#274b5d);border-color:#9bd6b188}
+#message{position:absolute;left:50%;bottom:calc(170px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(13,21,27,.9);border:1px solid var(--line);padding:10px 15px;border-radius:11px;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:0;transition:opacity .2s;white-space:nowrap;box-shadow:0 6px 20px #0007}
+#footer{position:absolute;right:13px;top:calc(env(safe-area-inset-top,0px) + 67px);font-size:8px;line-height:1.6;letter-spacing:.16em;color:#e7e8dc;opacity:.65;text-align:right}
+@media(max-width:390px){#stats{width:158px;padding:10px}#hint{top:calc(env(safe-area-inset-top,0px) + 104px);font-size:8px}#footer{top:calc(env(safe-area-inset-top,0px) + 18px);font-size:7px}.actions{right:12px}#stick{left:14px;width:112px;height:112px}#nub{left:32px;top:32px}}
+@media(min-height:800px){#stick,.actions{bottom:calc(30px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
 <div id="hud">
- <div id="stats">KO · FIELD TEST<br>HEALTH <span id="hpText">100</span><div class="bar"><div class="fill" id="hp"></div></div>STAMINA <span id="spText">100</span><div class="bar"><div class="fill stamina" id="sp"></div></div></div>
- <div id="hint">SAINT LAUREN · TRAINING YARD</div><div id="crosshair">+</div>
- <div id="footer">DIVINE FLOWER<br>EARLY PROTOTYPE</div>
+ <div id="stats"><div class="identity">KO <span>FIELD STATUS</span></div><div class="statline">HEALTH <b><span id="hpText">100</span> / 100</b></div><div class="bar"><div class="fill" id="hp"></div></div><div class="statline">STAMINA <b><span id="spText">100</span> / 100</b></div><div class="bar"><div class="fill stamina" id="sp"></div></div></div>
+ <div id="hint">SAINT LAUREN  /  TRAINING YARD</div><div id="crosshair">+</div>
+ <div id="footer">DIVINE FLOWER<br>FIELD TRAINING</div>
  <div id="message"></div>
  <div id="controls">
   <div id="stick"><div id="nub"></div></div>
-  <div class="actions"><button id="shoot">SHOOT</button><button id="anchor">SET ANCHOR</button></div>
+  <div class="actions"><button id="shoot">FIRE</button><button id="anchor">RETURN ANCHOR</button></div>
  </div>
 </div>
 <script type="module">
